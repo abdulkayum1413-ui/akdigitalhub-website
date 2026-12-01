@@ -6,6 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>AK Digital Hub | IT Support, Software Development & IT Consultancy</title>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/ak-digital-hub-circular-icon.png">
+  <meta property="og:image" content="https://akdigitalhub.co.uk/ak-digital-hub-social-icon.png">
 
   <meta name="description" content="AK Digital Hub provides professional IT support, software development and IT consultancy for businesses and individuals across the UK.">
 
@@ -68,13 +71,16 @@
     }
 
     .logo {
-      font-size: 23px;
-      font-weight: 800;
-      letter-spacing: -.8px;
+      display: flex;
+      align-items: center;
+      flex: 0 0 auto;
     }
 
-    .logo span {
-      color: var(--cyan);
+    .logo img {
+      display: block;
+      width: 190px;
+      max-width: 100%;
+      height: auto;
     }
 
     .nav-links {
@@ -320,7 +326,9 @@
 <header>
   <div class="container">
     <nav>
-      <a class="logo" href="#home">AK <span>Digital Hub</span></a>
+      <a class="logo" href="#home" aria-label="AK Digital Hub home">
+        <img src="/ak-digital-hub-logo.png" alt="AK Digital Hub">
+      </a>
 
       <div class="nav-links">
         <a href="#home">Home</a>
