@@ -1,0 +1,207 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AK Digital Hub logo</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;gap:40px;padding:50px 20px;background:#081426;font-family:Inter,Arial,sans-serif;color:#a8b6ca;text-align:center;box-sizing:border-box}
+.stage{display:grid;gap:28px;justify-items:center}
+.panel{border-radius:18px;padding:46px 56px;border:1px solid rgba(255,255,255,.1);display:grid;place-items:center}
+.dark{background:radial-gradient(ellipse at 70% 30%,rgba(38,140,255,.22),transparent 60%),#0b192d}
+.light{background:#fff}
+.light .logo{color:#0b1f45} .light .ak-tag{fill:#4a5d7a}
+.panel.big .ak-logo{width:min(560px,80vw)}
+.panel .ak-logo{width:min(300px,70vw)}
+.row{display:flex;gap:24px;flex-wrap:wrap;justify-content:center}
+small{letter-spacing:2px;text-transform:uppercase;font-size:11px}
+button{font:600 13px Inter,Arial;color:#f5f8ff;background:#268cff;border:0;border-radius:8px;padding:10px 18px;cursor:pointer}
+    /* ---------- Interactive AK logo ---------- */
+    .logo { display: flex; align-items: center; color: #f5f8ff; }
+    .ak-logo { display: block; width: 220px; height: auto; overflow: visible; }
+    .ak-logo * { transform-box: fill-box; }
+    .ak-tag { fill: #8fa3bf; }
+
+    .ak-a     { transform-origin: bottom; animation: akRise .7s cubic-bezier(.2,.8,.2,1) both; }
+    .ak-k     { transform-origin: bottom; animation: akRise .7s .12s cubic-bezier(.2,.8,.2,1) both; }
+    .ak-swoosh{ transform-origin: left center; animation: akDraw .8s .3s cubic-bezier(.6,0,.2,1) both; }
+    .ak-px    { transform-origin: center;
+                animation: akPop .45s var(--d) cubic-bezier(.3,1.6,.5,1) both,
+                           akTwinkle 5s calc(var(--d) + 2s) ease-in-out infinite;
+                translate: var(--dx, 0) var(--dy, 0); rotate: var(--r, 0deg);
+                transition: translate .5s cubic-bezier(.3,1.4,.5,1), rotate .5s; }
+    .ak-word  { animation: akFade .8s .45s ease both; }
+    .ak-shine { transform: translateX(0); }
+
+    .ak-mark  { transform-origin: center; transition: transform .35s; }
+    .logo:hover .ak-mark { transform: translateY(-1.5px) rotate(-1.5deg); }
+    .logo:hover .ak-shine { animation: akSweep .9s ease; }
+    .logo:hover .ak-word tspan { filter: drop-shadow(0 0 6px rgba(66,212,255,.8)); }
+
+    @keyframes akRise    { from { transform: translateY(14px) scaleY(.6); opacity: 0; } }
+    @keyframes akDraw    { from { transform: scaleX(0); opacity: 0; } }
+    @keyframes akPop     { from { transform: scale(0); opacity: 0; } }
+    @keyframes akFade    { from { opacity: 0; transform: translateX(-8px); } }
+    @keyframes akTwinkle { 50% { opacity: .45; } }
+    @keyframes akSweep   { to { transform: translateX(190px); } }
+
+</style></head><body>
+<div class="stage">
+  <div class="panel dark big"><a class="logo" href="#" onclick="return false"><svg class="ak-logo" viewBox="0 0 362 80" role="img" aria-label="AK Digital Hub">
+          <defs>
+            <linearGradient id="akBlue" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0" stop-color="#1766cf"/><stop offset="1" stop-color="#42d4ff"/>
+            </linearGradient>
+            <linearGradient id="akSwoosh" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#1f6fff"/><stop offset=".65" stop-color="#42d4ff"/><stop offset="1" stop-color="#42d4ff" stop-opacity=".15"/>
+            </linearGradient>
+            <linearGradient id="akShine" x1="0" x2="1">
+              <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+            </linearGradient>
+            <clipPath id="akSwooshClip">
+              <path d="M-2 76 C28 52 66 38 118 32 C80 44 46 58 10 78 Z"/>
+            </clipPath>
+          </defs>
+
+          <g class="ak-mark">
+            <path class="ak-a" d="M2 74 L25 13 Q30 2 35 13 L58 74 H44 L30 36 L16 74 Z" fill="currentColor"/>
+            <g class="ak-k" fill="url(#akBlue)">
+              <rect x="60" y="10" width="13" height="64" rx="1"/>
+              <path d="M73 47 L99 10 H115 L82 54 Z"/>
+              <path d="M76 52 L86 44 L116 74 H100 Z"/>
+            </g>
+            <g clip-path="url(#akSwooshClip)">
+              <path class="ak-swoosh" d="M-2 76 C28 52 66 38 118 32 C80 44 46 58 10 78 Z" fill="url(#akSwoosh)"/>
+              <rect class="ak-shine" x="-40" y="20" width="26" height="70" fill="url(#akShine)"/>
+            </g>
+            <g class="ak-pixels" fill="url(#akBlue)">
+              <rect class="ak-px" style="--d:.55s" x="119" y="4"  width="7" height="7" rx="1"/>
+              <rect class="ak-px" style="--d:.62s" x="130" y="11" width="6" height="6" rx="1"/>
+              <rect class="ak-px" style="--d:.69s" x="121" y="16" width="5" height="5" rx="1"/>
+              <rect class="ak-px" style="--d:.76s" x="133" y="23" width="7" height="7" rx="1"/>
+              <rect class="ak-px" style="--d:.83s" x="124" y="28" width="5" height="5" rx="1"/>
+              <rect class="ak-px" style="--d:.90s" x="117" y="35" width="4" height="4" rx="1"/>
+              <rect class="ak-px" style="--d:.97s" x="131" y="38" width="4" height="4" rx="1"/>
+            </g>
+          </g>
+
+          <g class="ak-word">
+            <text x="154" y="45" textLength="204" lengthAdjust="spacingAndGlyphs"
+                  font-family="Space Grotesk, Arial, Helvetica, sans-serif" font-size="31" font-weight="700" fill="currentColor">DIGITAL <tspan fill="#42d4ff">HUB</tspan></text>
+            <text class="ak-tag" x="155" y="66" textLength="202" lengthAdjust="spacing"
+                  font-family="Inter, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="600" letter-spacing="1.6">IT SOLUTIONS FOR A SMARTER TOMORROW</text>
+          </g>
+        </svg></a></div>
+  <small>Hover or tap the logo · <button id="replay">Replay intro</button></small>
+  <div class="row">
+    <div class="panel dark"><a class="logo" href="#" onclick="return false"><svg class="ak-logo" viewBox="0 0 362 80" role="img" aria-label="AK Digital Hub">
+          <defs>
+            <linearGradient id="akBlue" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0" stop-color="#1766cf"/><stop offset="1" stop-color="#42d4ff"/>
+            </linearGradient>
+            <linearGradient id="akSwoosh" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#1f6fff"/><stop offset=".65" stop-color="#42d4ff"/><stop offset="1" stop-color="#42d4ff" stop-opacity=".15"/>
+            </linearGradient>
+            <linearGradient id="akShine" x1="0" x2="1">
+              <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+            </linearGradient>
+            <clipPath id="akSwooshClip">
+              <path d="M-2 76 C28 52 66 38 118 32 C80 44 46 58 10 78 Z"/>
+            </clipPath>
+          </defs>
+
+          <g class="ak-mark">
+            <path class="ak-a" d="M2 74 L25 13 Q30 2 35 13 L58 74 H44 L30 36 L16 74 Z" fill="currentColor"/>
+            <g class="ak-k" fill="url(#akBlue)">
+              <rect x="60" y="10" width="13" height="64" rx="1"/>
+              <path d="M73 47 L99 10 H115 L82 54 Z"/>
+              <path d="M76 52 L86 44 L116 74 H100 Z"/>
+            </g>
+            <g clip-path="url(#akSwooshClip)">
+              <path class="ak-swoosh" d="M-2 76 C28 52 66 38 118 32 C80 44 46 58 10 78 Z" fill="url(#akSwoosh)"/>
+              <rect class="ak-shine" x="-40" y="20" width="26" height="70" fill="url(#akShine)"/>
+            </g>
+            <g class="ak-pixels" fill="url(#akBlue)">
+              <rect class="ak-px" style="--d:.55s" x="119" y="4"  width="7" height="7" rx="1"/>
+              <rect class="ak-px" style="--d:.62s" x="130" y="11" width="6" height="6" rx="1"/>
+              <rect class="ak-px" style="--d:.69s" x="121" y="16" width="5" height="5" rx="1"/>
+              <rect class="ak-px" style="--d:.76s" x="133" y="23" width="7" height="7" rx="1"/>
+              <rect class="ak-px" style="--d:.83s" x="124" y="28" width="5" height="5" rx="1"/>
+              <rect class="ak-px" style="--d:.90s" x="117" y="35" width="4" height="4" rx="1"/>
+              <rect class="ak-px" style="--d:.97s" x="131" y="38" width="4" height="4" rx="1"/>
+            </g>
+          </g>
+
+          <g class="ak-word">
+            <text x="154" y="45" textLength="204" lengthAdjust="spacingAndGlyphs"
+                  font-family="Space Grotesk, Arial, Helvetica, sans-serif" font-size="31" font-weight="700" fill="currentColor">DIGITAL <tspan fill="#42d4ff">HUB</tspan></text>
+            <text class="ak-tag" x="155" y="66" textLength="202" lengthAdjust="spacing"
+                  font-family="Inter, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="600" letter-spacing="1.6">IT SOLUTIONS FOR A SMARTER TOMORROW</text>
+          </g>
+        </svg></a></div>
+    <div class="panel light"><a class="logo" href="#" onclick="return false"><svg class="ak-logo" viewBox="0 0 362 80" role="img" aria-label="AK Digital Hub">
+          <defs>
+            <linearGradient id="akBlue" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0" stop-color="#1766cf"/><stop offset="1" stop-color="#42d4ff"/>
+            </linearGradient>
+            <linearGradient id="akSwoosh" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#1f6fff"/><stop offset=".65" stop-color="#42d4ff"/><stop offset="1" stop-color="#42d4ff" stop-opacity=".15"/>
+            </linearGradient>
+            <linearGradient id="akShine" x1="0" x2="1">
+              <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+            </linearGradient>
+            <clipPath id="akSwooshClip">
+              <path d="M-2 76 C28 52 66 38 118 32 C80 44 46 58 10 78 Z"/>
+            </clipPath>
+          </defs>
+
+          <g class="ak-mark">
+            <path class="ak-a" d="M2 74 L25 13 Q30 2 35 13 L58 74 H44 L30 36 L16 74 Z" fill="currentColor"/>
+            <g class="ak-k" fill="url(#akBlue)">
+              <rect x="60" y="10" width="13" height="64" rx="1"/>
+              <path d="M73 47 L99 10 H115 L82 54 Z"/>
+              <path d="M76 52 L86 44 L116 74 H100 Z"/>
+            </g>
+            <g clip-path="url(#akSwooshClip)">
+              <path class="ak-swoosh" d="M-2 76 C28 52 66 38 118 32 C80 44 46 58 10 78 Z" fill="url(#akSwoosh)"/>
+              <rect class="ak-shine" x="-40" y="20" width="26" height="70" fill="url(#akShine)"/>
+            </g>
+            <g class="ak-pixels" fill="url(#akBlue)">
+              <rect class="ak-px" style="--d:.55s" x="119" y="4"  width="7" height="7" rx="1"/>
+              <rect class="ak-px" style="--d:.62s" x="130" y="11" width="6" height="6" rx="1"/>
+              <rect class="ak-px" style="--d:.69s" x="121" y="16" width="5" height="5" rx="1"/>
+              <rect class="ak-px" style="--d:.76s" x="133" y="23" width="7" height="7" rx="1"/>
+              <rect class="ak-px" style="--d:.83s" x="124" y="28" width="5" height="5" rx="1"/>
+              <rect class="ak-px" style="--d:.90s" x="117" y="35" width="4" height="4" rx="1"/>
+              <rect class="ak-px" style="--d:.97s" x="131" y="38" width="4" height="4" rx="1"/>
+            </g>
+          </g>
+
+          <g class="ak-word">
+            <text x="154" y="45" textLength="204" lengthAdjust="spacingAndGlyphs"
+                  font-family="Space Grotesk, Arial, Helvetica, sans-serif" font-size="31" font-weight="700" fill="currentColor">DIGITAL <tspan fill="#42d4ff">HUB</tspan></text>
+            <text class="ak-tag" x="155" y="66" textLength="202" lengthAdjust="spacing"
+                  font-family="Inter, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="600" letter-spacing="1.6">IT SOLUTIONS FOR A SMARTER TOMORROW</text>
+          </g>
+        </svg></a></div>
+  </div>
+</div>
+<script>
+const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $=(s,el=document)=>el.querySelector(s), $$=(s,el=document)=>[...el.querySelectorAll(s)];
+
+  /* ---------- Interactive logo: pixels scatter on hover / tap ---------- */
+  $$(".logo").forEach(logo => {
+    const px = $$(".ak-px", logo);
+    const scatter = () => px.forEach(p => {
+      p.style.setProperty("--dx", (Math.random() * 24 - 16).toFixed(1) + "px");
+      p.style.setProperty("--dy", (Math.random() * 20 - 16).toFixed(1) + "px");
+      p.style.setProperty("--r", (Math.random() * 180 - 90).toFixed(0) + "deg");
+    });
+    const gather = () => px.forEach(p => { p.style.removeProperty("--dx"); p.style.removeProperty("--dy"); p.style.removeProperty("--r"); });
+    if (reduceMotion) return;
+    logo.addEventListener("mouseenter", scatter);
+    logo.addEventListener("mouseleave", gather);
+    logo.addEventListener("click", () => { scatter(); setTimeout(gather, 550); });
+  });
+
+$("#replay").onclick=()=>$$(".ak-logo").forEach(s=>{const c=s.cloneNode(true);s.replaceWith(c);});
+</script></body></html>
